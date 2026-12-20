@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Login | Adeh Classes</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h1>Demo Login</h1>
+      <p>See what a class website looks like for your class.</p>
+
+      <form id="demoForm">
+        <input type="email" id="demoEmail" placeholder="Email" required>
+        <input type="text" id="demoPass" placeholder="Passcode" required>
+        <button type="submit" class="btn btn-dark" style="width:100%;">Enter demo</button>
+      </form>
+
+      <p id="demoStatus" class="status"></p>
+
+      <div class="auth-hint">
+        <strong>Demo credentials:</strong><br>
+        Email: <code>demo@adehclasses.com</code><br>
+        Passcode: <code>DEMO-2026</code>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('demoForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('demoEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('demoPass').value.trim();
+      const status = document.getElementById('demoStatus');
+
+      if (email === 'demo@adehclasses.com' && pass === 'DEMO-2026') {
+        localStorage.setItem('adehDemoLoggedIn', 'true');
+        window.location.href = 'demo-dashboard.html';
+      } else {
+        status.className = 'status error';
+        status.textContent = 'Wrong demo credentials. Use the hint below.';
+      }
+    });
+  </script>
+</body>
+</html>
