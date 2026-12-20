@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Dashboard | Adeh Classes</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="Adeh Classes logo">
+      <span>Adeh Classes</span>
+    </a>
+    <button id="demoLogout" class="btn" style="padding:8px 14px;font-size:0.85rem;">Log out</button>
+  </header>
+
+  <main class="container">
+    <div class="panel" style="background: var(--purple); color: #fff; border: none;">
+      <p style="margin:0 0 6px; color: var(--gold); font-weight:700; text-transform:uppercase; font-size:0.8rem; letter-spacing:0.08em;">Demo Mode</p>
+      <h2 style="color:#fff; margin:0 0 6px;">Welcome, Demo Class Rep</h2>
+      <p style="margin:0; color:#e8d28a;">This is a preview of what your class site would look like.</p>
+    </div>
+
+    <div class="cards" style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
+      <div class="card" style="border-left:4px solid var(--purple); margin-bottom:0;">
+        <h3 style="font-size:0.75rem; text-transform:uppercase; color:var(--plum); margin:0 0 6px;">Members</h3>
+        <p style="font-size:1.8rem; font-weight:700; margin:0; color:var(--purple);">128</p>
+      </div>
+      <div class="card" style="border-left:4px solid var(--gold); margin-bottom:0;">
+        <h3 style="font-size:0.75rem; text-transform:uppercase; color:var(--plum); margin:0 0 6px;">Pending tasks</h3>
+        <p style="font-size:1.8rem; font-weight:700; margin:0; color:var(--purple);">3</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Notice board</h3>
+      <ul style="padding-left:18px;">
+        <li><strong>Welcome to your demo class hub.</strong> Add notices here for your classmates.</li>
+        <li><strong>LMS is down</strong> — check the Telegram group for updates.</li>
+        <li><strong>Week 1 assignment</strong> — submit before Friday.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>Sample timetable</h3>
+      <ul style="padding-left:18px;">
+        <li><strong>Monday</strong> — PHL 105, 12:00 PM</li>
+        <li><strong>Wednesday</strong> — GST 111, 4:00 PM</li>
+        <li><strong>Thursday</strong> — POS 103, 9:00 AM</li>
+      </ul>
+    </div>
+
+    <div class="panel" style="border-left: 5px solid var(--gold);">
+      <h3>Want this for your class?</h3>
+      <p>Custom class websites with login, timetable, tasks, notices and notifications — built by a student, for students.</p>
+      <a class="btn" href="https://wa.me/2349165924915?text=Hello%20Adeh%2C%20I%20want%20a%20class%20website%20for%20my%20class" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </main>
+
+  <script>
+    if (localStorage.getItem('adehDemoLoggedIn') !== 'true') {
+      window.location.replace('demo-login.html');
+    }
+    document.getElementById('demoLogout').onclick = () => {
+      localStorage.removeItem('adehDemoLoggedIn');
+      window.location.replace('demo-login.html');
+    };
+  </script>
+</body>
+</html>
